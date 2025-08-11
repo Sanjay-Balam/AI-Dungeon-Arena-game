@@ -1,0 +1,42 @@
+{
+  "name": "ai-dungeon-arena",
+  "version": "1.0.0",
+  "description": "Real-time multiplayer dungeon crawler with AI NPCs",
+  "main": "index.js",
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "build": "bun build src/index.ts --outdir ./dist",
+    "start": "bun run dist/index.js",
+    "test": "bun test",
+    "lint": "eslint . --ext .ts,.tsx",
+    "type-check": "tsc --noEmit"
+  },
+  "keywords": ["game", "ai", "dungeon", "multiplayer", "websocket"],
+  "author": "AI Dungeon Arena Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/jsonwebtoken": "^9.0.5",
+    "@types/cors": "^2.8.17",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@elysiajs/cookie": "^0.8.0",
+    "@elysiajs/cors": "^0.8.0",
+    "@elysiajs/jwt": "^0.8.0",
+    "@elysiajs/static": "^0.8.0",
+    "@types/ws": "^8.18.1",
+    "dotenv": "^16.3.1",
+    "elysia": "^0.8.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.0.0",
+    "openai": "^4.20.0",
+    "ws": "^8.18.3"
+  },
+  "peerDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

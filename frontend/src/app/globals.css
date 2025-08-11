@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.6%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  /* Custom scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-slate-800;
+    border-radius: 3px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-slate-600 hover:bg-slate-500;
+    border-radius: 3px;
+  }
+
+  /* Game-specific animations */
+  .typing-animation {
+    animation: typing 0.5s steps(20, end);
+  }
+
+  @keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  .dice-roll {
+    animation: dice-roll 0.6s ease-in-out;
+  }
+
+  @keyframes dice-roll {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(90deg); }
+    50% { transform: rotate(180deg); }
+    75% { transform: rotate(270deg); }
+  }
+
+  /* Loading spinner */
+  .spinner {
+    @apply inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin;
+  }
+
+  /* Gradient text effects */
+  .gradient-text {
+    @apply bg-gradient-to-r from-game-primary to-game-secondary bg-clip-text text-transparent;
+  }
+
+  /* Card hover effects */
+  .game-card {
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-game-primary/20;
+  }
+
+  /* Glow effects for important elements */
+  .magic-glow {
+    @apply shadow-lg shadow-purple-500/25 border border-purple-500/30;
+  }
+  
+  .fire-glow {
+    @apply shadow-lg shadow-red-500/25 border border-red-500/30;
+  }
+  
+  .ice-glow {
+    @apply shadow-lg shadow-blue-500/25 border border-blue-500/30;
+  }
+}
+
+/* Dark theme specific styles */
+.dark {
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+}
+
+/* Custom focus styles */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-game-primary focus:ring-offset-2 focus:ring-offset-slate-900;
+}
+
+/* Message bubble styles */
+.message-bubble {
+  @apply max-w-[80%] p-3 rounded-lg shadow-sm;
+}
+
+.message-bubble.user {
+  @apply bg-game-primary text-white ml-auto rounded-br-none;
+}
+
+.message-bubble.npc {
+  @apply bg-slate-700 text-slate-100 mr-auto rounded-bl-none;
+}
+
+.message-bubble.system {
+  @apply bg-slate-800 text-slate-300 mx-auto text-center text-sm;
+}
